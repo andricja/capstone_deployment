@@ -1,0 +1,102 @@
+================================================================================
+                    DEPLOY EQUIPMENT VALIDITY TO PRODUCTION
+================================================================================
+
+The code changes are READY but NOT deployed to ferms.net yet.
+
+STEP 1: Push to GitHub
+----------------------
+Open a NEW PowerShell terminal (not this one) and run:
+
+    cd C:\Users\seanj\Downloads\capstoneclone\capstone-main
+    git push origin master
+
+If it asks for credentials, enter your GitHub username and password/token.
+
+EXPECTED OUTPUT:
+    Enumerating objects: X, done.
+    ...
+    To github.com:USERNAME/capstone-main.git
+       a56f163..d80e008  master -> master
+
+
+STEP 2: Wait for Automatic Deployment
+--------------------------------------
+1. Go to: https://github.com/YOUR_USERNAME/capstone-main/actions
+2. You should see "Deploy equipment validity..." workflow running
+3. Wait 3-5 minutes for it to complete (green checkmark)
+
+
+STEP 3: Test on Production
+---------------------------
+1. Go to: https://ferms.net
+2. Press: Ctrl + Shift + R (hard refresh)
+3. Login as admin: admin@ferms.com / password
+4. Go to: Owners & Equipment
+5. Look for: 3rd tab "Equipment Expiration"
+
+
+================================================================================
+
+IF STEP 1 FAILS (Can't Push):
+------------------------------
+Run these commands instead:
+
+    cd C:\Users\seanj\Downloads\capstoneclone\capstone-main
+    git pull origin master
+    git push origin master
+
+
+IF STEP 2 FAILS (No Automatic Deployment):
+-------------------------------------------
+Deploy manually via SSH:
+
+1. Open PowerShell
+2. Connect to server:
+    ssh -p 22 root@ferms.net
+
+3. Run these commands on the server:
+    cd ~/domains/ferms.net/public_html
+    git pull origin master
+    cd capstone_backend
+    git pull origin master
+    php artisan migrate --force
+    php artisan config:clear
+    php artisan cache:clear
+    php artisan route:cache
+    cd ../frontend_capstone
+    npm ci
+    npm run build
+    cp -r dist/* ../
+
+4. Exit SSH:
+    exit
+
+
+IF STILL NOT WORKING:
+---------------------
+Check for errors:
+1. Press F12 in browser
+2. Look at Console tab
+3. Share any red error messages
+
+================================================================================
+
+WHAT YOU SHOULD SEE AFTER DEPLOYMENT:
+
+Admin (admin@ferms.com):
+  ✓ Owners & Equipment → 3 tabs (Equipment Owners, Equipment Approvals, Equipment Expiration)
+  ✓ Approve modal → "Approval Valid For (years)" dropdown
+  ✓ Equipment Expiration tab → Shows all approved equipment with dates
+
+Owner (your account):
+  ✓ My Equipment → 7 tabs (includes "Expiring Soon")
+  ✓ Equipment cards → Show expiration info
+  ✓ Expiring Soon tab → Shows equipment expiring within 30 days
+
+================================================================================
+
+IMPORTANT: The 404 error you saw is for Google OAuth, NOT the equipment feature.
+After deployment, try logging in with email/password first, not Google.
+
+================================================================================

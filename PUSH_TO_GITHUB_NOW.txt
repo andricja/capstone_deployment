@@ -1,0 +1,164 @@
+================================================================================
+                  COMMIT & PUSH EQUIPMENT VALIDITY TO GITHUB
+================================================================================
+
+IMPORTANT: The backend and frontend changes ARE in your files, but they were
+never committed to git. You need to commit and push them now.
+
+================================================================================
+
+OPTION 1: Run the PowerShell Script (EASIEST)
+----------------------------------------------
+
+1. Open a NEW PowerShell window
+
+2. Navigate to the project root:
+   cd C:\Users\seanj\Downloads\capstoneclone\capstone-main
+
+3. Run the script:
+   .\COMMIT_AND_PUSH_CHANGES.ps1
+
+4. If you get an execution policy error, run this first:
+   Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+   Then run the script again.
+
+5. Done! The script will commit and push everything.
+
+================================================================================
+
+OPTION 2: Manual Commands (If script doesn't work)
+---------------------------------------------------
+
+1. Open PowerShell
+
+2. Navigate to project root:
+   cd C:\Users\seanj\Downloads\capstoneclone\capstone-main
+
+3. Verify you're in the right place:
+   Get-Location
+   # Should show: C:\Users\seanj\Downloads\capstoneclone\capstone-main
+
+4. Add the files:
+   git add capstone_backend/database/migrations/2026_10_15_130000_add_validity_period_to_equipment.php
+   git add capstone_backend/app/Models/Equipment.php
+   git add capstone_backend/app/Http/Controllers/Api/EquipmentController.php
+   git add capstone_backend/app/Console/Commands/DisableExpiredEquipment.php
+   git add capstone_backend/routes/console.php
+   git add frontend_capstone/src/pages/admin/AdminOwners.jsx
+   git add frontend_capstone/src/pages/owner/MyEquipment.jsx
+
+5. Commit with message:
+   git commit -m "Add equipment validity period and expiration tracking"
+
+6. Push to GitHub:
+   git push origin master
+
+7. If git push asks for credentials:
+   - Enter your GitHub username
+   - For password, use a Personal Access Token (not your GitHub password)
+   - To create a token: https://github.com/settings/tokens
+
+================================================================================
+
+OPTION 3: Use Git GUI (If command line is confusing)
+-----------------------------------------------------
+
+1. Open GitHub Desktop (if installed) or use VS Code's Git interface
+
+2. You should see 7 changed files:
+   - capstone_backend/database/migrations/2026_10_15_130000_add_validity_period_to_equipment.php
+   - capstone_backend/app/Models/Equipment.php
+   - capstone_backend/app/Http/Controllers/Api/EquipmentController.php
+   - capstone_backend/app/Console/Commands/DisableExpiredEquipment.php
+   - capstone_backend/routes/console.php
+   - frontend_capstone/src/pages/admin/AdminOwners.jsx
+   - frontend_capstone/src/pages/owner/MyEquipment.jsx
+
+3. Stage all files (click checkboxes or "Stage All")
+
+4. Commit with message: "Add equipment validity period and expiration tracking"
+
+5. Push to GitHub (click "Push" button)
+
+================================================================================
+
+AFTER PUSHING TO GITHUB
+-----------------------
+
+Once the push is successful, you need to deploy to production:
+
+1. Fix the 403 error and deploy using the commands in:
+   COPY_PASTE_THESE_COMMANDS.txt
+
+2. Or run the automated script on the server:
+   ssh -p 22 root@ferms.net
+   # Upload and run fix_and_deploy.sh
+
+================================================================================
+
+TROUBLESHOOTING
+---------------
+
+Issue: "fatal: pathspec ... did not match any files"
+Solution: You're in the wrong directory. Run:
+   cd C:\Users\seanj\Downloads\capstoneclone\capstone-main
+   Get-Location  # Verify you're in the root
+
+Issue: "nothing added to commit but untracked files present"
+Solution: The files were already committed before. Check:
+   git log --oneline -5
+   # If you see "Add equipment validity" in recent commits, they're already pushed
+   # Just run: git push origin master
+
+Issue: Git push asks for password
+Solution: GitHub no longer accepts password authentication. You need to:
+   1. Create Personal Access Token: https://github.com/settings/tokens
+   2. Use token as password when pushing
+
+Issue: "remote: Support for password authentication was removed"
+Solution: Create a Personal Access Token (see above)
+
+================================================================================
+
+VERIFY PUSH WAS SUCCESSFUL
+--------------------------
+
+After pushing, check GitHub:
+
+1. Go to: https://github.com/YOUR_USERNAME/capstone-main
+
+2. Look for recent commits - should see:
+   "Add equipment validity period and expiration tracking"
+
+3. Click "commits" to verify all 7 files were included
+
+4. If you see the commit on GitHub, the push was successful!
+
+================================================================================
+
+NEXT STEP AFTER SUCCESSFUL PUSH
+--------------------------------
+
+Deploy to production server (ferms.net):
+
+1. Fix 403 error:
+   ssh -p 22 root@ferms.net
+   cd ~/domains/ferms.net/public_html
+   find . -type d -exec chmod 755 {} \;
+   find . -type f -exec chmod 644 {} \;
+
+2. Pull and deploy:
+   git pull origin master
+   cd capstone_backend && git pull origin master
+   php artisan migrate --force
+   cd ../frontend_capstone
+   npm run build
+   cp -r dist/* ../
+
+3. Test:
+   Go to https://ferms.net
+   Press Ctrl + Shift + R
+   Login as admin
+   Check for Equipment Expiration tab
+
+================================================================================

@@ -51,8 +51,8 @@ export default function PaymentModal({ rental, onClose, onSuccess }) {
         return;
       }
 
-      // Validate proof
-      if (!paymentProofFile) {
+      // Validate proof (not required for COD)
+      if (paymentForm.payment_method !== 'cod' && !paymentProofFile) {
         toast.error('Please upload payment proof.');
         setSubmitting(false);
         return;
@@ -61,7 +61,11 @@ export default function PaymentModal({ rental, onClose, onSuccess }) {
       const formData = new FormData();
       formData.append('payment_method', paymentForm.payment_method);
       formData.append('paid_amount', paidAmount);
-      formData.append('payment_proof', paymentProofFile);
+      
+      // Only append payment_proof if not COD
+      if (paymentForm.payment_method !== 'cod' && paymentProofFile) {
+        formData.append('payment_proof', paymentProofFile);
+      }
 
       await api.post(`/renter/rental-requests/${rental.id}/payment`, formData, {
         headers: { 'Content-Type': 'multipart/form-data' },
@@ -129,14 +133,15 @@ export default function PaymentModal({ rental, onClose, onSuccess }) {
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
               <Banknote className="inline w-4 h-4 mr-1 -mt-0.5" />Payment Method
             </label>
-            <div className="flex gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {[
-                { value: 'downpayment', label: 'Down Payment (50%)', icon: '💰' },
-                { value: 'fullpayment', label: 'Full Payment', icon: '💳' },
+                { value: 'downpayment', label: 'Down Payment (50%)', icon: '💰', shortLabel: 'Down Payment' },
+                { value: 'fullpayment', label: 'Full Payment', icon: '💳', shortLabel: 'Full Payment' },
+                { value: 'cod', label: 'Cash on Delivery', icon: '💵', shortLabel: 'COD' },
               ].map((opt) => (
                 <label
                   key={opt.value}
-                  className={`flex-1 flex items-center gap-2 px-4 py-2.5 border rounded-lg cursor-pointer transition-colors ${
+                  className={`flex items-center gap-2 px-3 sm:px-4 py-2.5 border rounded-lg cursor-pointer transition-colors ${
                     paymentForm.payment_method === opt.value
                       ? 'border-green-500 bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-300'
                       : 'border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-600'
@@ -152,14 +157,20 @@ export default function PaymentModal({ rental, onClose, onSuccess }) {
                       // Auto-fill suggested amount
                       if (e.target.value === 'downpayment') {
                         setPaymentForm({ ...paymentForm, payment_method: e.target.value, paid_amount: suggestedDownPayment.toFixed(2) });
-                      } else {
+                      } else if (e.target.value === 'fullpayment') {
+                        setPaymentForm({ ...paymentForm, payment_method: e.target.value, paid_amount: suggestedFullPayment.toFixed(2) });
+                      } else if (e.target.value === 'cod') {
+                        // COD - full payment amount
                         setPaymentForm({ ...paymentForm, payment_method: e.target.value, paid_amount: suggestedFullPayment.toFixed(2) });
                       }
                     }}
-                    className="accent-green-600"
+                    className="accent-green-600 flex-shrink-0"
                   />
-                  <span className="text-lg">{opt.icon}</span>
-                  <span className="text-sm font-medium">{opt.label}</span>
+                  <span className="text-lg flex-shrink-0">{opt.icon}</span>
+                  <span className="text-sm font-medium">
+                    <span className="hidden sm:inline">{opt.label}</span>
+                    <span className="sm:hidden">{opt.shortLabel}</span>
+                  </span>
                 </label>
               ))}
             </div>
@@ -197,8 +208,8 @@ export default function PaymentModal({ rental, onClose, onSuccess }) {
             </p>
           </div>
 
-          {/* GCash Payment Section */}
-          {gcashSetting ? (
+          {/* GCash Payment Section - Only show for GCash payments */}
+          {paymentForm.payment_method !== 'cod' && gcashSetting ? (
             <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4 space-y-3">
               {/* Owner GCash QR Code */}
               <div className="text-center">
@@ -268,14 +279,29 @@ export default function PaymentModal({ rental, onClose, onSuccess }) {
                 </p>
               </div>
             </div>
-          ) : (
+          ) : paymentForm.payment_method !== 'cod' && !gcashSetting ? (
             <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-4">
               <div className="flex items-center gap-2 text-red-700 dark:text-red-400">
                 <AlertCircle className="w-5 h-5" />
                 <p className="text-sm font-medium">Owner has not set up GCash yet. Please contact the owner.</p>
               </div>
             </div>
-          )}
+          ) : paymentForm.payment_method === 'cod' ? (
+            <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-4">
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 text-yellow-700 dark:text-yellow-400">
+                  <span className="text-2xl">💵</span>
+                  <p className="text-sm font-semibold">Cash on Delivery (COD) Selected</p>
+                </div>
+                <p className="text-sm text-yellow-700 dark:text-yellow-400">
+                  You will pay <span className="font-bold">₱{fmt(totalCost)}</span> in cash when the equipment is delivered.
+                </p>
+                <p className="text-xs text-yellow-600 dark:text-yellow-500 mt-2">
+                  ⚠️ Please have the exact amount ready for the owner upon delivery.
+                </p>
+              </div>
+            </div>
+          ) : null}
 
           {/* Action Buttons */}
           <div className="flex gap-3 pt-4 border-t border-gray-200 dark:border-gray-700">
@@ -288,10 +314,10 @@ export default function PaymentModal({ rental, onClose, onSuccess }) {
             </button>
             <button
               type="submit"
-              disabled={submitting || !paymentProofFile || !gcashSetting}
+              disabled={submitting || (paymentForm.payment_method !== 'cod' && (!paymentProofFile || !gcashSetting))}
               className="flex-1 bg-gradient-to-r from-green-600 to-emerald-500 text-white px-4 py-2 rounded-lg text-sm font-medium hover:from-green-700 hover:to-emerald-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
             >
-              {submitting ? 'Submitting...' : 'Submit Payment'}
+              {submitting ? 'Submitting...' : paymentForm.payment_method === 'cod' ? 'Confirm COD Payment' : 'Submit Payment'}
             </button>
           </div>
         </form>

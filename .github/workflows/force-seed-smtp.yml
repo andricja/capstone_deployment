@@ -1,5 +1,5 @@
-name: Force Seed SMTP Settings
 
+name: Force Seed SMTP Settings
 on:
   workflow_dispatch:  # Manual trigger only
 

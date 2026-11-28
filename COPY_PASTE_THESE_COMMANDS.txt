@@ -1,0 +1,116 @@
+================================================================================
+          COPY & PASTE THESE COMMANDS TO FIX 403 AND DEPLOY
+================================================================================
+
+STEP 1: Connect to Your Server
+-------------------------------
+Open PowerShell or Terminal and run:
+
+    ssh -p 22 root@ferms.net
+
+(Enter your password when prompted)
+
+
+STEP 2: Run These Commands on the Server
+-----------------------------------------
+Once connected to the server, copy and paste these commands ONE BY ONE:
+
+# Navigate to site folder
+cd ~/domains/ferms.net/public_html
+
+# Fix permissions (this fixes the 403 error)
+find . -type d -exec chmod 755 {} \;
+find . -type f -exec chmod 644 {} \;
+
+# Pull latest code from GitHub
+git pull origin master
+
+# Update backend code
+cd capstone_backend
+git pull origin master
+
+# Run the equipment validity migration
+php artisan migrate --force
+
+# Check if migration ran successfully
+php artisan migrate:status | grep validity
+
+# Clear and rebuild caches
+php artisan config:clear
+php artisan cache:clear
+php artisan route:clear
+php artisan config:cache
+php artisan route:cache
+
+# Fix backend permissions
+chmod -R 775 storage bootstrap/cache
+
+# Go back to root
+cd ..
+
+# Build frontend
+cd frontend_capstone
+npm ci
+npm run build
+cp -r dist/* ../
+
+# Verify index.html exists
+cd ..
+ls -la index.html
+
+
+STEP 3: Exit SSH
+----------------
+    exit
+
+
+STEP 4: Test the Site
+---------------------
+1. Go to: https://ferms.net
+2. Press: Ctrl + Shift + R (hard refresh)
+3. Login as admin: admin@ferms.com / password
+4. Go to: Owners & Equipment
+5. Check for: 3 tabs (Equipment Owners, Equipment Approvals, Equipment Expiration)
+
+
+================================================================================
+
+WHAT YOU SHOULD SEE:
+
+✅ Site loads (no more 403 error)
+✅ Admin has "Equipment Expiration" tab
+✅ Approval modal has "Approval Valid For (years)" dropdown
+✅ Owner has "Expiring Soon" tab
+
+================================================================================
+
+IF STILL NOT WORKING:
+
+1. Check browser console for errors:
+   - Press F12
+   - Click "Console" tab
+   - Look for red errors
+   - Share them with me
+
+2. Check server logs:
+   ssh -p 22 root@ferms.net
+   cd ~/domains/ferms.net/public_html/capstone_backend/storage/logs
+   tail -50 laravel.log
+
+================================================================================
+
+ALTERNATIVE: Use the Script
+---------------------------
+Instead of running commands one by one, you can upload and run the script:
+
+1. Upload fix_and_deploy.sh to the server:
+   scp -P 22 fix_and_deploy.sh root@ferms.net:~/
+
+2. SSH into server:
+   ssh -p 22 root@ferms.net
+
+3. Run the script:
+   chmod +x ~/fix_and_deploy.sh
+   ~/fix_and_deploy.sh
+
+================================================================================

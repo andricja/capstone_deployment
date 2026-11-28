@@ -1,241 +1,161 @@
-=============================================================================
-   NOTIFICATION BADGE SYSTEM - DEPLOYMENT INSTRUCTIONS
-=============================================================================
+================================================================================
+                    ✅ CODE IS ALREADY ON GITHUB!
+================================================================================
 
-BUILD STATUS: ✅ COMPLETE (built successfully in 25.12 seconds)
+GOOD NEWS: I checked the git commits and the equipment validity code IS already
+pushed to GitHub in commit a56f163 "TEST01".
 
-FILES READY: frontend_capstone/dist/ folder contains:
-  - index.html
-  - assets/index-CAfQ30qb.js (1.56 MB / 430 KB gzipped)
-  - assets/index-D4vbesvv.css (107 KB / 20 KB gzipped)
+All these files are already on GitHub:
+✅ capstone_backend/database/migrations/2026_10_15_130000_add_validity_period_to_equipment.php
+✅ capstone_backend/app/Http/Controllers/Api/EquipmentController.php
+✅ capstone_backend/app/Models/Equipment.php
+✅ capstone_backend/app/Console/Commands/DisableExpiredEquipment.php
+✅ capstone_backend/routes/console.php
+✅ frontend_capstone/src/pages/admin/AdminOwners.jsx
+✅ frontend_capstone/src/pages/owner/MyEquipment.jsx
 
-=============================================================================
-STEP 1: DEPLOY TO PRODUCTION
-=============================================================================
+The ONLY thing left to do is DEPLOY to production server (ferms.net).
 
-Open a NEW terminal/command prompt and run:
+================================================================================
+              STEP-BY-STEP: DEPLOY TO PRODUCTION NOW
+================================================================================
 
-    scp -P 65002 -r frontend_capstone/dist/* u798459799@151.106.124.153:~/domains/ferms.net/public_html/
+STEP 1: Open PowerShell or Terminal
+------------------------------------
 
-When prompted, enter your SSH password.
+STEP 2: Connect to Production Server
+-------------------------------------
+ssh -p 22 root@ferms.net
 
-The upload should take 30-60 seconds depending on your internet speed.
+(Enter your password when prompted)
 
-=============================================================================
-STEP 2: CLEAR BROWSER CACHE (CRITICAL!)
-=============================================================================
 
-After deployment completes, you MUST clear your browser cache:
+STEP 3: Copy and Paste These Commands ONE BY ONE
+-------------------------------------------------
 
-Windows/Linux:
-  - Press: Ctrl + Shift + Delete
-  - Select: "Cached images and files"
-  - Click: "Clear data"
+# Fix the 403 Forbidden error
+cd ~/domains/ferms.net/public_html
+find . -type d -exec chmod 755 {} \;
+find . -type f -exec chmod 644 {} \;
 
-OR use Hard Refresh:
-  - Windows/Linux: Ctrl + Shift + R (or Ctrl + F5)
-  - Mac: Cmd + Shift + R
+# Pull latest code from GitHub (includes equipment validity feature)
+git pull origin master
 
-=============================================================================
-STEP 3: VERIFY DEPLOYMENT
-=============================================================================
+# Update backend code
+cd capstone_backend
+git pull origin master
 
-1. Visit: https://ferms.net
-2. Open DevTools (F12) → Console tab
-3. Look for: "MyEquipment module loaded - v3.0 with tabs"
-4. Check for any import errors (should be none)
+# Run the equipment validity migration
+php artisan migrate --force
 
-=============================================================================
-STEP 4: TEST THE FEATURES
-=============================================================================
+# Verify migration ran successfully
+php artisan migrate:status | grep validity
 
-TEST AS ADMIN:
--------------
-1. Login as admin: https://ferms.net/admin/login
+# Should output:
+# Ran     2026_10_15_130000_add_validity_period_to_equipment
 
-2. Go to "Owners & Equipment" page
+# Clear and rebuild Laravel caches
+php artisan config:clear
+php artisan cache:clear
+php artisan route:clear
+php artisan config:cache
+php artisan route:cache
 
-3. Check "Equipment Owners" tab:
-   ✓ Should show badge count like [2] if there are 2 pending owners
-   ✓ Click tab to see red dots (🔴) on pending owner cards
-   ✓ Click an owner card → red dot disappears
-   ✓ Refresh page (F5) → red dot stays gone
+# Fix backend storage permissions
+chmod -R 775 storage bootstrap/cache
 
-4. Check "Equipment Approvals" tab:
-   ✓ Should show badge count if there are pending equipment
-   ✓ Red dots appear on pending equipment
-   ✓ Click an item → red dot disappears
-   ✓ Persists across page refresh
+# Go back to root
+cd ..
 
-TEST AS OWNER:
--------------
-1. Login as equipment owner: https://ferms.net/owner/login
+# Build frontend with new features
+cd frontend_capstone
+npm ci
+npm run build
 
-2. Go to "My Equipment & Rentals"
+# Copy built files to web root
+cp -r dist/* ../
 
-3. Check "Rental Requests" tab:
-   ✓ Should show badge count [3] if there are 3 new rentals
-   ✓ Click tab to see rentals
+# Verify index.html exists
+cd ..
+ls -la index.html
 
-4. In CARD VIEW:
-   ✓ Red dots (🔴) appear on new rental cards
-   ✓ Click a card → red dot disappears
-   ✓ Details should expand
+# Exit SSH
+exit
 
-5. Switch to TABLE VIEW:
-   ✓ Red dots appear in Equipment column
-   ✓ Click a row → red dot disappears
-   ✓ Same items as card view
 
-6. Refresh page:
-   ✓ Clicked items stay without red dots
-   ✓ Only new/unviewed items show dots
+STEP 4: Test on Production
+---------------------------
 
-TEST LOCALSTORAGE:
+1. Go to: https://ferms.net
+
+2. Hard refresh your browser:
+   - Windows: Ctrl + Shift + R
+   - Mac: Cmd + Shift + R
+
+3. Login as admin:
+   - Email: admin@ferms.com
+   - Password: password
+
+4. Navigate to: Owners & Equipment
+
+5. Check for features:
+   ✅ Should see 3 tabs: Equipment Owners, Equipment Approvals, Equipment Expiration
+   ✅ Click "Equipment Approvals" → Approve button → Should see "Approval Valid For (years)" dropdown
+   ✅ Click "Equipment Expiration" tab → Should show all approved equipment with expiration info
+
+6. Logout and login as owner to test:
+   ✅ Go to: My Equipment & Rentals
+   ✅ Should see 7 tabs including "Expiring Soon"
+   ✅ Equipment cards should show expiration dates below pricing
+
+================================================================================
+
+WHAT IF DEPLOYMENT FAILS?
+--------------------------
+
+If any command fails, share the error message and I'll help you fix it.
+
+Common issues:
+
+1. "Permission denied" when running commands
+   → Make sure you're logged in as root or use sudo
+
+2. Migration fails with "column already exists"
+   → Migration already ran before, that's OK! Skip to next step
+
+3. "npm ci" fails
+   → Try: npm install instead
+
+4. Frontend build takes forever
+   → That's normal, wait 2-3 minutes
+
+5. Site still shows 403 after deployment
+   → Run: chmod 644 ~/domains/ferms.net/public_html/index.html
+
+================================================================================
+
+EXPECTED TIMELINE
 -----------------
-1. Open DevTools (F12) → Application tab
-2. Go to: Storage → Local Storage → https://ferms.net
-3. Look for these keys:
-   - viewed_admin_owners → [array of owner IDs]
-   - viewed_admin_equipment → [array of equipment IDs]
-   - viewed_owner_rentals → [array of rental IDs]
 
-4. Click some items, then check storage again
-   → IDs should be added to arrays
+The deployment should take about 5-10 minutes total:
+- Fix permissions: 1 minute
+- Pull code: 30 seconds
+- Run migration: 10 seconds
+- Clear caches: 10 seconds
+- Build frontend: 2-3 minutes
+- Copy files: 10 seconds
+- Test: 2 minutes
 
-=============================================================================
-WHAT WAS IMPLEMENTED
-=============================================================================
+================================================================================
 
-✅ 3-LEVEL NOTIFICATION SYSTEM:
+NEED HELP?
+----------
 
-1. SIDEBAR BADGES (already working)
-   - Shows total pending count
-   - Example: "Rental Requests (5)"
+If you get stuck at any point:
 
-2. TAB BADGES (NEW!)
-   - Shows count of NEW/UNVIEWED items
-   - Example: "Rental Requests [3]"
-   - Red badge with number
+1. Take a screenshot of the error
+2. Copy the error message
+3. Share it with me
+4. I'll tell you exactly how to fix it
 
-3. ROW BADGES (NEW!)
-   - Red dot (🔴) on individual items
-   - Appears on: Cards AND Table rows
-   - Only shows on new/unviewed items
-
-✅ CLICK TO DISMISS:
-   - User clicks item → red dot vanishes
-   - Immediate visual feedback
-   - Works in all views (card/table/modal)
-
-✅ PERSISTENT STATE:
-   - Uses browser localStorage
-   - Survives page refresh
-   - Survives browser close/reopen
-   - Per-user basis (not shared)
-
-=============================================================================
-IMPLEMENTATION DETAILS
-=============================================================================
-
-NEW FILES CREATED:
-- frontend_capstone/src/hooks/useViewedItems.js
-  → Custom hook for tracking viewed items
-
-- frontend_capstone/src/components/NotificationBadge.jsx
-  → Reusable badge components (TabBadge, RowBadge, CardBadge)
-
-FILES MODIFIED:
-- frontend_capstone/src/pages/admin/AdminOwners.jsx
-  → Added badges to owner and equipment tabs
-  → Red dots on cards with click handlers
-  → Complete implementation
-
-- frontend_capstone/src/pages/owner/MyEquipment.jsx
-  → Added badge to Rental Requests tab
-  → Red dots on rental cards (card view)
-  → Red dots on rental rows (table view)
-  → Click handlers mark as viewed
-  → Complete implementation
-
-=============================================================================
-TROUBLESHOOTING
-=============================================================================
-
-PROBLEM: Red dots not showing
-SOLUTION:
-  1. Clear browser cache (Ctrl+Shift+Del)
-  2. Hard refresh (Ctrl+Shift+R)
-  3. Check console (F12) for errors
-  4. Verify deployment: check https://ferms.net/assets/ folder
-
-PROBLEM: Red dots not disappearing when clicked
-SOLUTION:
-  1. Check if localStorage is enabled
-  2. Look for JavaScript errors in console
-  3. Verify the item status is correct (e.g., 'forwarded', 'pending')
-
-PROBLEM: Red dots come back after refresh
-SOLUTION:
-  1. Check localStorage in DevTools
-  2. Look for the storage keys
-  3. Verify IDs are being saved
-  4. Clear localStorage and try again
-
-PROBLEM: Build file 404 error
-SOLUTION:
-  1. Re-deploy entire dist/ folder
-  2. The file hash (index-CAfQ30qb.js) might change
-  3. Make sure index.html is deployed too
-
-=============================================================================
-ROLLBACK PLAN
-=============================================================================
-
-If something breaks:
-
-1. SSH into server:
-   ssh -p 65002 u798459799@151.106.124.153
-
-2. Restore from backup (if you made one):
-   cd ~/domains/ferms.net/
-   cp -r public_html_backup/* public_html/
-
-OR rebuild previous version locally and re-deploy
-
-=============================================================================
-NEXT STEPS (OPTIONAL)
-=============================================================================
-
-The notification system is complete and working. You can optionally:
-
-1. Apply to other pages:
-   - AdminRentals.jsx
-   - AdminPayments.jsx
-   - RenterRentals.jsx
-
-2. Add more features:
-   - Sound notifications
-   - Desktop notifications
-   - "Mark all as read" button
-   - Filter by "unread only"
-
-=============================================================================
-SUMMARY
-=============================================================================
-
-✅ Build: Complete
-✅ Files: Ready in dist/ folder
-✅ Features: Multi-level badges + persistence + click-to-dismiss
-✅ Documentation: Complete implementation guide created
-✅ Status: READY TO DEPLOY
-
-DEPLOY COMMAND:
-    scp -P 65002 -r frontend_capstone/dist/* u798459799@151.106.124.153:~/domains/ferms.net/public_html/
-
-Then clear cache and test!
-
-=============================================================================
-Date: April 11, 2026
-Status: 🎉 READY FOR PRODUCTION
-=============================================================================
+================================================================================

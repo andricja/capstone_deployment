@@ -286,10 +286,15 @@ class RentalRequestController extends Controller
         }
 
         $validated = $request->validate([
-            'payment_method'  => ['required', 'in:downpayment,fullpayment'],
+            'payment_method'  => ['required', 'in:downpayment,fullpayment,cod'],
             'paid_amount'     => ['required', 'numeric', 'min:0'],
-            'payment_proof'   => ['required', 'image', 'max:5120'],
+            'payment_proof'   => ['nullable', 'image', 'max:5120'],
         ]);
+        
+        // Payment proof is required for GCash payments, but optional for COD
+        if (in_array($validated['payment_method'], ['downpayment', 'fullpayment']) && !$request->hasFile('payment_proof')) {
+            return response()->json(['message' => 'Payment proof is required for GCash payments.'], 422);
+        }
 
         // Update rental request with payment info
         $rentalRequest->update([
@@ -299,8 +304,8 @@ class RentalRequestController extends Controller
                                     ? $request->file('payment_proof')->store('payment_proofs', 'public')
                                     : null,
             'status'         => 'forwarded',
-            'payment_status' => 'paid', // Mark as paid when payment submitted
-            'paid_at'        => now(),
+            'payment_status' => $validated['payment_method'] === 'cod' ? 'pending' : 'paid', // COD is pending, GCash is paid
+            'paid_at'        => $validated['payment_method'] === 'cod' ? null : now(), // Only set paid_at for GCash payments
         ]);
 
         // Make equipment unavailable now that payment is submitted
@@ -318,8 +323,12 @@ class RentalRequestController extends Controller
             \Log::error('Failed to send new rental request notification', ['error' => $e->getMessage()]);
         }
 
+        $successMessage = $validated['payment_method'] === 'cod'
+            ? 'COD payment confirmed. Your rental request has been forwarded to the equipment owner. Please prepare cash payment upon delivery.'
+            : 'Payment submitted successfully. Your rental request has been forwarded to the equipment owner.';
+
         return response()->json([
-            'message'        => 'Payment submitted successfully. Your rental request has been forwarded to the equipment owner.',
+            'message'        => $successMessage,
             'rental_request' => $rentalRequest->fresh()->load('equipment:id,name,status', 'equipment.owner:id,name'),
         ]);
     }

@@ -1,0 +1,561 @@
+==================================================
+RENTAL TRANSACTIONS: RENTERS & OWNERS
+==================================================
+
+Total Rental Transactions: 17
+
+================================================================================================================================================================
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎫 RENTAL ID: #20  |  ❓ Status: FORWARDED  |  ⏳ Payment: PENDING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+👤 RENTER:
+   ID:    50
+   Name:  Rejie Dudas
+   Email: dudasrejie08@gmail.com
+
+🚜 EQUIPMENT:
+   ID:       86
+   Name:     Rico Harvester
+   Category: harvester
+
+🏢 OWNER:
+   ID:    25
+   Name:  Rico Jay Faigao Espanola
+   Email: ricojayfaigaoespanola@gmail.com
+
+📅 RENTAL PERIOD:
+   Start:  2026-11-25
+   End:    2026-11-26
+
+💵 PAYMENT:
+   Total:   ₱3,000.00
+   Method:  COD
+   Status:  PENDING
+
+📆 Created: 2026-11-24 17:31:50
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎫 RENTAL ID: #19  |  ✅ Status: APPROVED  |  ⏳ Payment: PENDING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+👤 RENTER:
+   ID:    50
+   Name:  Rejie Dudas
+   Email: dudasrejie08@gmail.com
+
+🚜 EQUIPMENT:
+   ID:       87
+   Name:     Rico Handtractor
+   Category: tractor
+
+🏢 OWNER:
+   ID:    25
+   Name:  Rico Jay Faigao Espanola
+   Email: ricojayfaigaoespanola@gmail.com
+
+📅 RENTAL PERIOD:
+   Start:  2026-11-25
+   End:    2026-11-26
+
+💵 PAYMENT:
+   Total:   ₱2,200.00
+   Method:  COD
+   Status:  PENDING
+
+📆 Created: 2026-11-24 16:40:17
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎫 RENTAL ID: #18  |  ✅ Status: APPROVED  |  ⏳ Payment: PENDING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+👤 RENTER:
+   ID:    29
+   Name:  Romnick Mores Gado
+   Email: romnickmoresgado@gmail.com
+
+🚜 EQUIPMENT:
+   ID:       85
+   Name:     M-Fallmar
+   Category: cultivator
+
+🏢 OWNER:
+   ID:    24
+   Name:  Marissa Fajiculay
+   Email: fajiculaymarissa@gmail.com
+
+📅 RENTAL PERIOD:
+   Start:  2026-12-11
+   End:    2026-12-12
+
+💵 PAYMENT:
+   Total:   ₱1,500.00
+   Method:  COD
+   Status:  PENDING
+
+📆 Created: 2026-11-24 15:00:18
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎫 RENTAL ID: #17  |  ✅ Status: APPROVED  |  ⏳ Payment: PENDING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+👤 RENTER:
+   ID:    29
+   Name:  Romnick Mores Gado
+   Email: romnickmoresgado@gmail.com
+
+🚜 EQUIPMENT:
+   ID:       85
+   Name:     M-Fallmar
+   Category: cultivator
+
+🏢 OWNER:
+   ID:    24
+   Name:  Marissa Fajiculay
+   Email: fajiculaymarissa@gmail.com
+
+📅 RENTAL PERIOD:
+   Start:  2026-12-04
+   End:    2026-12-05
+
+💵 PAYMENT:
+   Total:   ₱3,000.00
+   Method:  COD
+   Status:  PENDING
+
+📆 Created: 2026-11-24 14:44:47
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎫 RENTAL ID: #16  |  ✅ Status: APPROVED  |  ⏳ Payment: PENDING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+👤 RENTER:
+   ID:    29
+   Name:  Romnick Mores Gado
+   Email: romnickmoresgado@gmail.com
+
+🚜 EQUIPMENT:
+   ID:       83
+   Name:     John Handtractor
+   Category: tractor
+
+🏢 OWNER:
+   ID:    23
+   Name:  John Ver
+   Email: johnverdr@gmail.com
+
+📅 RENTAL PERIOD:
+   Start:  2026-12-03
+   End:    2026-12-06
+
+💵 PAYMENT:
+   Total:   ₱2,200.00
+   Method:  COD
+   Status:  PENDING
+
+📆 Created: 2026-11-24 14:35:58
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎫 RENTAL ID: #15  |  ✅ Status: APPROVED  |  ⏳ Payment: PENDING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+👤 RENTER:
+   ID:    29
+   Name:  Romnick Mores Gado
+   Email: romnickmoresgado@gmail.com
+
+🚜 EQUIPMENT:
+   ID:       83
+   Name:     John Handtractor
+   Category: tractor
+
+🏢 OWNER:
+   ID:    23
+   Name:  John Ver
+   Email: johnverdr@gmail.com
+
+📅 RENTAL PERIOD:
+   Start:  2026-12-07
+   End:    2026-12-08
+
+💵 PAYMENT:
+   Total:   ₱2,200.00
+   Method:  COD
+   Status:  PENDING
+
+📆 Created: 2026-11-24 14:27:16
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎫 RENTAL ID: #14  |  ✅ Status: APPROVED  |  ⏳ Payment: PENDING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+👤 RENTER:
+   ID:    38
+   Name:  Vivy Atienza
+   Email: vivyatienza@gmail.com
+
+🚜 EQUIPMENT:
+   ID:       86
+   Name:     Rico Harvester
+   Category: harvester
+
+🏢 OWNER:
+   ID:    25
+   Name:  Rico Jay Faigao Espanola
+   Email: ricojayfaigaoespanola@gmail.com
+
+📅 RENTAL PERIOD:
+   Start:  2026-12-09
+   End:    2026-12-10
+
+💵 PAYMENT:
+   Total:   ₱6,000.00
+   Method:  COD
+   Status:  PENDING
+
+📆 Created: 2026-11-24 14:19:21
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎫 RENTAL ID: #13  |  ✅ Status: APPROVED  |  ⏳ Payment: PENDING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+👤 RENTER:
+   ID:    38
+   Name:  Vivy Atienza
+   Email: vivyatienza@gmail.com
+
+🚜 EQUIPMENT:
+   ID:       86
+   Name:     Rico Harvester
+   Category: harvester
+
+🏢 OWNER:
+   ID:    25
+   Name:  Rico Jay Faigao Espanola
+   Email: ricojayfaigaoespanola@gmail.com
+
+📅 RENTAL PERIOD:
+   Start:  2026-12-05
+   End:    2026-12-06
+
+💵 PAYMENT:
+   Total:   ₱3,000.00
+   Method:  COD
+   Status:  PENDING
+
+📆 Created: 2026-11-24 14:08:25
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎫 RENTAL ID: #12  |  ✅ Status: APPROVED  |  ⏳ Payment: PENDING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+👤 RENTER:
+   ID:    38
+   Name:  Vivy Atienza
+   Email: vivyatienza@gmail.com
+
+🚜 EQUIPMENT:
+   ID:       85
+   Name:     M-Fallmar
+   Category: cultivator
+
+🏢 OWNER:
+   ID:    24
+   Name:  Marissa Fajiculay
+   Email: fajiculaymarissa@gmail.com
+
+📅 RENTAL PERIOD:
+   Start:  2026-12-04
+   End:    2026-12-05
+
+💵 PAYMENT:
+   Total:   ₱3,000.00
+   Method:  COD
+   Status:  PENDING
+
+📆 Created: 2026-11-24 13:59:19
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎫 RENTAL ID: #11  |  ✅ Status: APPROVED  |  ⏳ Payment: PENDING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+👤 RENTER:
+   ID:    38
+   Name:  Vivy Atienza
+   Email: vivyatienza@gmail.com
+
+🚜 EQUIPMENT:
+   ID:       85
+   Name:     M-Fallmar
+   Category: cultivator
+
+🏢 OWNER:
+   ID:    24
+   Name:  Marissa Fajiculay
+   Email: fajiculaymarissa@gmail.com
+
+📅 RENTAL PERIOD:
+   Start:  2026-12-03
+   End:    2026-12-04
+
+💵 PAYMENT:
+   Total:   ₱1,500.00
+   Method:  COD
+   Status:  PENDING
+
+📆 Created: 2026-11-24 13:44:21
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎫 RENTAL ID: #10  |  ✅ Status: APPROVED  |  ⏳ Payment: PENDING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+👤 RENTER:
+   ID:    46
+   Name:  YCS Canubas
+   Email: canubasycs@gmail.com
+
+🚜 EQUIPMENT:
+   ID:       89
+   Name:     Palos Sprayer
+   Category: sprayer
+
+🏢 OWNER:
+   ID:    26
+   Name:  John Rey Poyaoan
+   Email: johnreypoyaoan793@gmail.com
+
+📅 RENTAL PERIOD:
+   Start:  2026-11-30
+   End:    2026-12-01
+
+💵 PAYMENT:
+   Total:   ₱550.00
+   Method:  COD
+   Status:  PENDING
+
+📆 Created: 2026-11-24 13:28:50
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎫 RENTAL ID: #9  |  ✅ Status: APPROVED  |  ⏳ Payment: PENDING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+👤 RENTER:
+   ID:    34
+   Name:  Marie Siena
+   Email: mariesienaa12345@gmail.com
+
+🚜 EQUIPMENT:
+   ID:       87
+   Name:     Rico Handtractor
+   Category: tractor
+
+🏢 OWNER:
+   ID:    25
+   Name:  Rico Jay Faigao Espanola
+   Email: ricojayfaigaoespanola@gmail.com
+
+📅 RENTAL PERIOD:
+   Start:  2026-11-27
+   End:    2026-11-28
+
+💵 PAYMENT:
+   Total:   ₱2,200.00
+   Method:  COD
+   Status:  PENDING
+
+📆 Created: 2026-11-24 13:14:50
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎫 RENTAL ID: #8  |  ✅ Status: APPROVED  |  ⏳ Payment: PENDING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+👤 RENTER:
+   ID:    27
+   Name:  Joe Renoczon
+   Email: joerenoczon12@gmail.com
+
+🚜 EQUIPMENT:
+   ID:       91
+   Name:     palos Handtractor
+   Category: tractor
+
+🏢 OWNER:
+   ID:    26
+   Name:  John Rey Poyaoan
+   Email: johnreypoyaoan793@gmail.com
+
+📅 RENTAL PERIOD:
+   Start:  2026-11-24
+   End:    2026-11-25
+
+💵 PAYMENT:
+   Total:   ₱2,250.00
+   Method:  COD
+   Status:  PENDING
+
+📆 Created: 2026-11-24 13:02:52
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎫 RENTAL ID: #7  |  ✅ Status: APPROVED  |  ⏳ Payment: PENDING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+👤 RENTER:
+   ID:    36
+   Name:  Beatrez Perez
+   Email: beatrezperez072909@gmail.com
+
+🚜 EQUIPMENT:
+   ID:       81
+   Name:     John Harvester 1
+   Category: harvester
+
+🏢 OWNER:
+   ID:    23
+   Name:  John Ver
+   Email: johnverdr@gmail.com
+
+📅 RENTAL PERIOD:
+   Start:  2026-11-24
+   End:    2026-11-25
+
+💵 PAYMENT:
+   Total:   ₱6,000.00
+   Method:  COD
+   Status:  PENDING
+
+📆 Created: 2026-11-24 06:32:13
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎫 RENTAL ID: #4  |  ❓ Status: PENDING_PAYMENT  |  ⏳ Payment: PENDING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+👤 RENTER:
+   ID:    12
+   Name:  Angelica Bejer
+   Email: angelicabejer07@gmail.com
+
+🚜 EQUIPMENT:
+   ID:       6
+   Name:     fdf
+   Category: planter
+
+🏢 OWNER:
+   ID:    13
+   Name:  Jarel Jambalos
+   Email: jareljambalos@gmail.com
+
+📅 RENTAL PERIOD:
+   Start:  2026-11-24
+   End:    2026-11-25
+
+💵 PAYMENT:
+   Total:   ₱242.00
+   Method:  N/A
+   Status:  PENDING
+
+📆 Created: 2026-11-21 16:13:31
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎫 RENTAL ID: #5  |  ✅ Status: APPROVED  |  💰 Payment: PAID
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+👤 RENTER:
+   ID:    32
+   Name:  Nica Pauline Jambalos
+   Email: nicapaulinejambalos20.2003@gmail.com
+
+🚜 EQUIPMENT:
+   ID:       86
+   Name:     Rico Harvester
+   Category: harvester
+
+🏢 OWNER:
+   ID:    25
+   Name:  Rico Jay Faigao Espanola
+   Email: ricojayfaigaoespanola@gmail.com
+
+📅 RENTAL PERIOD:
+   Start:  2026-10-15
+   End:    2026-10-16
+
+💵 PAYMENT:
+   Total:   ₱3,000.00
+   Method:  COD
+   Status:  PAID
+
+📆 Created: 2026-10-14 10:00:00
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎫 RENTAL ID: #3  |  ✅ Status: APPROVED  |  💰 Payment: PAID
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+👤 RENTER:
+   ID:    12
+   Name:  Angelica Bejer
+   Email: angelicabejer07@gmail.com
+
+🚜 EQUIPMENT:
+   ID:       4
+   Name:     manual sprayer
+   Category: sprayer
+
+🏢 OWNER:
+   ID:    11
+   Name:  sean jambalos
+   Email: 80seanjambalos@gmail.com
+
+📅 RENTAL PERIOD:
+   Start:  2026-10-12
+   End:    2026-10-16
+
+💵 PAYMENT:
+   Total:   ₱0.00
+   Method:  GCASH
+   Status:  PAID
+
+📆 Created: 2026-10-11 09:00:00
+
+================================================================================================================================================================
+
+📊 SUMMARY STATISTICS
+================================================================================================================================================================
+
+BY RENTAL STATUS:
+  ✅ Approved        : 15 rentals
+  ❓ Pending_payment : 1 rentals
+  ❓ Forwarded       : 1 rentals
+
+BY PAYMENT STATUS:
+  ⏳ Pending         : 15 rentals
+  💰 Paid            : 2 rentals
+
+ACTIVE USERS:
+  👤 Renters who made rentals: 9
+  🏢 Owners with rentals: 6
+
+REVENUE:
+  💰 Total Paid:    ₱3,000.00
+  ⏳ Pending:       ₱38,842.00
+  📊 Grand Total:   ₱41,842.00
+
+================================================================================================================================================================
+
+🏆 TOP 5 RENTERS (By Number of Rentals):
+--------------------------------------------------------------------------------
+1. Romnick Mores Gado (romnickmoresgado@gmail.com)
+   Rentals: 4
+
+2. Vivy Atienza (vivyatienza@gmail.com)
+   Rentals: 4
+
+3. Angelica Bejer (angelicabejer07@gmail.com)
+   Rentals: 2
+
+4. Rejie Dudas (dudasrejie08@gmail.com)
+   Rentals: 2
+
+5. Joe Renoczon (joerenoczon12@gmail.com)
+   Rentals: 1
+
+🏆 TOP 5 OWNERS (By Number of Rentals):
+--------------------------------------------------------------------------------
+1. Rico Jay Faigao Espanola (ricojayfaigaoespanola@gmail.com)
+   Equipment Rented Out: 6 times
+
+2. Marissa Fajiculay (fajiculaymarissa@gmail.com)
+   Equipment Rented Out: 4 times
+
+3. John Ver (johnverdr@gmail.com)
+   Equipment Rented Out: 3 times
+
+4. John Rey Poyaoan (johnreypoyaoan793@gmail.com)
+   Equipment Rented Out: 2 times
+
+5. sean jambalos (80seanjambalos@gmail.com)
+   Equipment Rented Out: 1 times
+
+================================================================================================================================================================

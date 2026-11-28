@@ -1,0 +1,136 @@
+================================================================================
+                    FIX 403 FORBIDDEN ERROR - SIMPLE STEPS
+================================================================================
+
+STEP 1: Connect to Your Server
+-------------------------------
+ssh -p 22 root@ferms.net
+
+
+STEP 2: Run Diagnosis
+---------------------
+cd ~/domains/ferms.net/public_html
+ls -la index.html
+
+# If you see "No such file or directory" - that's the problem!
+# The frontend was never built and deployed.
+
+
+STEP 3: Check What's Actually There
+-----------------------------------
+ls -la
+
+# You should see folders like:
+# - capstone_backend/
+# - frontend_capstone/
+# - And files like: index.html, assets/, etc.
+
+# If you DON'T see index.html in the root, the frontend wasn't deployed.
+
+
+STEP 4: Fix It - Build and Deploy Frontend
+-------------------------------------------
+cd ~/domains/ferms.net/public_html/frontend_capstone
+
+# Check if node_modules exists
+ls node_modules/
+
+# If no node_modules, install dependencies:
+npm ci
+
+# Build the frontend for production
+npm run build
+
+# Copy the built files to the web root
+cp -r dist/* ../
+
+# Verify index.html is now in root
+cd ..
+ls -la index.html
+
+
+STEP 5: Fix Permissions
+------------------------
+# Make sure the files are readable
+find . -type d -exec chmod 755 {} \;
+find . -type f -exec chmod 644 {} \;
+
+# Specifically fix index.html
+chmod 644 index.html
+
+
+STEP 6: Check Web Server Configuration
+---------------------------------------
+# For Hostinger, the DocumentRoot should point to:
+# ~/domains/ferms.net/public_html
+
+# Check if there's a .htaccess file blocking access:
+cat .htaccess
+
+# If .htaccess has "Deny from all" or similar, that's the problem
+
+
+STEP 7: Test
+------------
+# Exit SSH
+exit
+
+# Open browser and go to:
+https://ferms.net
+
+# Press Ctrl + Shift + R to hard refresh
+
+
+================================================================================
+
+MOST LIKELY CAUSES OF 403 ERROR:
+---------------------------------
+
+1. ❌ index.html doesn't exist (frontend not built)
+   FIX: npm run build && cp -r dist/* ../
+
+2. ❌ Wrong file permissions
+   FIX: chmod 644 index.html
+
+3. ❌ Wrong directory permissions  
+   FIX: chmod 755 ~/domains/ferms.net/public_html
+
+4. ❌ .htaccess blocking access
+   FIX: Check and remove "Deny from all" rules
+
+5. ❌ Web server looking at wrong directory
+   FIX: Check DocumentRoot in server configuration
+
+================================================================================
+
+QUICK FIX (Run all commands at once):
+--------------------------------------
+
+ssh -p 22 root@ferms.net << 'ENDSSH'
+cd ~/domains/ferms.net/public_html
+echo "Building frontend..."
+cd frontend_capstone
+npm ci
+npm run build
+cp -r dist/* ../
+cd ..
+echo "Fixing permissions..."
+find . -type d -exec chmod 755 {} \;
+find . -type f -exec chmod 644 {} \;
+echo "Done! Check https://ferms.net"
+ENDSSH
+
+================================================================================
+
+IF STILL NOT WORKING:
+---------------------
+
+Run the diagnosis script and share the output with me:
+
+ssh -p 22 root@ferms.net
+cd ~/domains/ferms.net/public_html
+bash diagnose_403.sh
+
+Copy and paste the output and I'll tell you exactly what's wrong.
+
+================================================================================

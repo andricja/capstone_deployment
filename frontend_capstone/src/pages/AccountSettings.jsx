@@ -536,12 +536,17 @@ export default function AccountSettings() {
   }, [activeTab, auditTab, auditFilters, user?.role]);
 
   const formatDate = (date) => {
-    return new Date(date).toLocaleString('en-PH', {
-      month: 'short',
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
-    });
+    // Parse the date without timezone conversion to show exact database time
+    const d = new Date(date);
+    const month = d.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' });
+    const day = d.getUTCDate();
+    const hours = d.getUTCHours();
+    const minutes = d.getUTCMinutes();
+    const ampm = hours >= 12 ? 'PM' : 'AM';
+    const displayHours = hours % 12 || 12;
+    const displayMinutes = minutes.toString().padStart(2, '0');
+    
+    return `${month} ${day}, ${displayHours.toString().padStart(2, '0')}:${displayMinutes} ${ampm}`;
   };
 
   const getActionBadge = (action) => {
