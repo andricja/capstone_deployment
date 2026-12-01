@@ -1,0 +1,224 @@
+RENTERS WITH RENTAL REQUESTS
+Generated: 2026-11-30 16:50:09
+Total Renters: 15
+Total Rentals: 32
+====================================================================================================
+
+1. RENTER ID: 12
+   Name: Angelica Bejer
+   Email: angelicabejer07@gmail.com
+   Rental Requests: 1
+   --------------------------------------------------------------------------------
+   - Rental #3: manual sprayer
+     Status: approved | Cost: ₱0.00 | Start: 2026-10-12
+     Requested: 2026-10-11
+
+
+2. RENTER ID: 14
+   Name: Gadasco
+   Email: gadasco@gmail.com
+   Rental Requests: 1
+   --------------------------------------------------------------------------------
+   - Rental #25: John Handtractor
+     Status: approved | Cost: ₱2,200.00 | Start: 2026-10-28
+     Requested: 2026-10-27
+
+
+3. RENTER ID: 15
+   Name: Mark Jerick Oruga
+   Email: markjerickoruga02@gmail.com
+   Rental Requests: 2
+   --------------------------------------------------------------------------------
+   - Rental #26: Angeline Hand tractor
+     Status: approved | Cost: ₱2,200.00 | Start: 2026-11-03
+     Requested: 2026-11-02
+
+   - Rental #27: Angeline Hand tractor 2
+     Status: approved | Cost: ₱2,200.00 | Start: 2026-11-03
+     Requested: 2026-11-02
+
+
+4. RENTER ID: 27
+   Name: Joe Renoczon
+   Email: joerenoczon12@gmail.com
+   Rental Requests: 1
+   --------------------------------------------------------------------------------
+   - Rental #8: palos Handtractor
+     Status: approved | Cost: ₱2,250.00 | Start: 2026-10-27
+     Requested: 2026-10-25
+
+
+5. RENTER ID: 28
+   Name: Rayden Ibabao
+   Email: ibabaorayden43@gmail.com
+   Rental Requests: 3
+   --------------------------------------------------------------------------------
+   - Rental #28: Hand tractor
+     Status: approved | Cost: ₱2,250.00 | Start: 2026-11-07
+     Requested: 2026-11-06
+
+   - Rental #29: Hand tractor
+     Status: approved | Cost: ₱2,250.00 | Start: 2026-11-07
+     Requested: 2026-11-06
+
+   - Rental #30: Farmall
+     Status: approved | Cost: ₱1,524.10 | Start: 2026-10-20
+     Requested: 2026-10-19
+
+
+6. RENTER ID: 29
+   Name: Romnick Mores Gado
+   Email: romnickmoresgado@gmail.com
+   Rental Requests: 4
+   --------------------------------------------------------------------------------
+   - Rental #15: John Handtractor
+     Status: approved | Cost: ₱2,200.00 | Start: 2026-11-13
+     Requested: 2026-11-12
+
+   - Rental #16: John Handtractor
+     Status: approved | Cost: ₱2,200.00 | Start: 2026-11-13
+     Requested: 2026-11-12
+
+   - Rental #17: M-Fallmar
+     Status: approved | Cost: ₱3,000.00 | Start: 2026-11-06
+     Requested: 2026-11-05
+
+   - Rental #18: M-Fallmar
+     Status: approved | Cost: ₱1,500.00 | Start: 2026-11-06
+     Requested: 2026-11-05
+
+
+7. RENTER ID: 30
+   Name: April John Santoc
+   Email: apriljohnsantoc071@gmail.com
+   Rental Requests: 4
+   --------------------------------------------------------------------------------
+   - Rental #31: Poli Farmall 1
+     Status: approved | Cost: ₱1,500.00 | Start: 2026-10-15
+     Requested: 2026-10-14
+
+   - Rental #32: Poli Farmall 2
+     Status: approved | Cost: ₱3,000.00 | Start: 2026-10-15
+     Requested: 2026-10-14
+
+   - Rental #33: Poli Sprayer
+     Status: approved | Cost: ₱500.00 | Start: 2026-10-10
+     Requested: 2026-10-09
+
+   - Rental #34: Poli Hand tractor
+     Status: approved | Cost: ₱2,200.00 | Start: 2026-10-17
+     Requested: 2026-10-16
+
+
+8. RENTER ID: 31
+   Name: Ken Montales
+   Email: montalesken2@gmail.com
+   Rental Requests: 2
+   --------------------------------------------------------------------------------
+   - Rental #35: Je Sprayer 1
+     Status: approved | Cost: ₱500.00 | Start: 2026-11-20
+     Requested: 2026-11-19
+
+   - Rental #36: Je prayer
+     Status: approved | Cost: ₱500.00 | Start: 2026-11-20
+     Requested: 2026-11-19
+
+
+9. RENTER ID: 32
+   Name: Nica Pauline Jambalos
+   Email: nicapaulinejambalos20.2003@gmail.com
+   Rental Requests: 2
+   --------------------------------------------------------------------------------
+   - Rental #5: Rico Harvester
+     Status: approved | Cost: ₱3,000.00 | Start: 2026-10-15
+     Requested: 2026-10-14
+
+   - Rental #24: Handtractor
+     Status: forwarded | Cost: ₱2,200.00 | Start: 2026-11-25
+     Requested: 2026-11-25
+
+
+10. RENTER ID: 34
+   Name: Marie Siena
+   Email: mariesienaa12345@gmail.com
+   Rental Requests: 1
+   --------------------------------------------------------------------------------
+   - Rental #9: Rico Handtractor
+     Status: approved | Cost: ₱2,200.00 | Start: 2026-10-20
+     Requested: 2026-10-19
+
+
+11. RENTER ID: 36
+   Name: Beatrez Perez
+   Email: beatrezperez072909@gmail.com
+   Rental Requests: 1
+   --------------------------------------------------------------------------------
+   - Rental #7: John Harvester 1
+     Status: approved | Cost: ₱6,000.00 | Start: 2026-10-17
+     Requested: 2026-10-15
+
+
+12. RENTER ID: 38
+   Name: Vivy Atienza
+   Email: vivyatienza@gmail.com
+   Rental Requests: 4
+   --------------------------------------------------------------------------------
+   - Rental #11: M-Fallmar
+     Status: approved | Cost: ₱1,500.00 | Start: 2026-11-15
+     Requested: 2026-11-14
+
+   - Rental #12: M-Fallmar
+     Status: approved | Cost: ₱3,000.00 | Start: 2026-11-15
+     Requested: 2026-11-14
+
+   - Rental #13: Rico Harvester
+     Status: approved | Cost: ₱3,000.00 | Start: 2026-10-19
+     Requested: 2026-10-17
+
+   - Rental #14: Rico Harvester
+     Status: approved | Cost: ₱6,000.00 | Start: 2026-10-19
+     Requested: 2026-10-17
+
+
+13. RENTER ID: 46
+   Name: YCS Canubas
+   Email: canubasycs@gmail.com
+   Rental Requests: 1
+   --------------------------------------------------------------------------------
+   - Rental #10: Palos Sprayer
+     Status: approved | Cost: ₱550.00 | Start: 2026-10-18
+     Requested: 2026-10-17
+
+
+14. RENTER ID: 50
+   Name: Rejie Dudas
+   Email: dudasrejie08@gmail.com
+   Rental Requests: 2
+   --------------------------------------------------------------------------------
+   - Rental #19: Rico Handtractor
+     Status: approved | Cost: ₱2,200.00 | Start: 2026-11-05
+     Requested: 2026-11-04
+
+   - Rental #20: Rico Harvester
+     Status: approved | Cost: ₱3,000.00 | Start: 2026-10-17
+     Requested: 2026-10-16
+
+
+15. RENTER ID: 58
+   Name: Princess Marha
+   Email: princessmarha95@gmail.com
+   Rental Requests: 3
+   --------------------------------------------------------------------------------
+   - Rental #21: Rico Harvester
+     Status: approved | Cost: ₱3,000.00 | Start: 2026-10-21
+     Requested: 2026-10-20
+
+   - Rental #22: Rico Handtractor
+     Status: approved | Cost: ₱2,200.00 | Start: 2026-11-16
+     Requested: 2026-11-15
+
+   - Rental #23: Rico Handtractor second
+     Status: approved | Cost: ₱2,200.00 | Start: 2026-11-16
+     Requested: 2026-11-15
+
+

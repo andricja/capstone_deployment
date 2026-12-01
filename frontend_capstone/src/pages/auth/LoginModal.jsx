@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useAuth } from '../../contexts/AuthContext';
-import { Tractor, X } from 'lucide-react';
+import { Tractor, X, Eye, EyeOff } from 'lucide-react';
 import GoogleSignInButton from '../../components/GoogleSignInButton';
+import ForgotPasswordModal from './ForgotPasswordModal';
 
 export default function LoginModal({ open, onClose, onSwitchToRegister, onVerifyEmail }) {
   const { login } = useAuth();
@@ -10,6 +11,8 @@ export default function LoginModal({ open, onClose, onSwitchToRegister, onVerify
   const [error, setError] = useState('');
   const [isPendingApproval, setIsPendingApproval] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showForgotPassword, setShowForgotPassword] = useState(false);
 
   if (!open) return null;
 
@@ -98,14 +101,32 @@ export default function LoginModal({ open, onClose, onSwitchToRegister, onVerify
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Password</label>
-            <input
-              type="password"
-              required
-              value={form.password}
-              onChange={(e) => setForm({ ...form, password: e.target.value })}
-              className="w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none transition-shadow dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200"
-              placeholder="••••••••"
-            />
+            <div className="relative">
+              <input
+                type={showPassword ? "text" : "password"}
+                required
+                value={form.password}
+                onChange={(e) => setForm({ ...form, password: e.target.value })}
+                className="w-full px-3 py-2.5 pr-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none transition-shadow dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200"
+                placeholder="••••••••"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
+              >
+                {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+              </button>
+            </div>
+          </div>
+          <div className="text-right">
+            <button
+              type="button"
+              onClick={() => setShowForgotPassword(true)}
+              className="text-sm text-green-600 hover:text-green-700 font-medium"
+            >
+              Forgot Password?
+            </button>
           </div>
           <button
             type="submit"
@@ -123,6 +144,11 @@ export default function LoginModal({ open, onClose, onSwitchToRegister, onVerify
           </button>
         </p>
       </div>
+
+      <ForgotPasswordModal
+        open={showForgotPassword}
+        onClose={() => setShowForgotPassword(false)}
+      />
     </div>,
     document.body
   );

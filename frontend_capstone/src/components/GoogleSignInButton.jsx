@@ -1,10 +1,16 @@
 import { useState } from 'react';
 import api from '../lib/api';
 
-export default function GoogleSignInButton({ onSuccess, onError, disabled = false, role = 'renter', mode = 'login' }) {
+export default function GoogleSignInButton({ onSuccess, onError, disabled = false, role = 'renter', mode = 'login', requireConfirm = false, onConfirmRequest }) {
   const [loading, setLoading] = useState(false);
 
   const handleGoogleSignIn = async () => {
+    // If confirmation is required (for registration), show confirm modal first
+    if (requireConfirm && mode === 'register') {
+      onConfirmRequest?.();
+      return;
+    }
+
     setLoading(true);
     try {
       // Get Google OAuth URL from backend with role and mode parameters

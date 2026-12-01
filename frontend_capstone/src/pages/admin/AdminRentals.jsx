@@ -4,11 +4,9 @@ import api from '../../lib/api';
 import StatusBadge from '../../components/StatusBadge';
 import { TableSkeleton } from '../../components/Skeleton';
 import DataTable from '../../components/DataTable';
-import { ClipboardList, CheckCircle, XCircle, LayoutList, X, User, Mail, Phone, MapPin, Calendar as CalendarIcon, Tractor, DollarSign, Archive } from 'lucide-react';
+import { ClipboardList, CheckCircle, XCircle, LayoutList, X, User, Mail, Phone, MapPin, Calendar as CalendarIcon, Tractor, DollarSign } from 'lucide-react';
 import { useToast } from '../../components/Toast';
-import { useConfirm } from '../../hooks/useConfirm';
-import ConfirmModal from '../../components/ConfirmModal';
-import Tooltip from '../../components/Tooltip';
+
 
 const FILTERS = [
   { key: 'all',      label: 'All',      icon: <LayoutList className="w-4 h-4" /> },
@@ -24,7 +22,6 @@ export default function AdminRentals() {
   const [selected, setSelected] = useState(null);
   
   const toast = useToast();
-  const { confirm, isOpen, config, handleConfirm, handleClose } = useConfirm();
 
   // Fetch rentals list
   const fetchRentals = (f = filter) => {
@@ -39,27 +36,6 @@ export default function AdminRentals() {
   useEffect(() => {
     fetchRentals(filter);
   }, [filter]);
-
-  const handleArchive = async (id, e) => {
-    e?.stopPropagation();
-    const confirmed = await confirm({
-      title: 'Archive Rental',
-      message: 'Archive this rental request?',
-      confirmText: 'Archive',
-      cancelText: 'Cancel'
-    });
-    
-    if (!confirmed) return;
-    
-    try {
-      await api.patch(`/admin/archived/rentals/${id}`);
-      toast.success('Rental archived.');
-      fetchRentals(filter);
-      if (selected?.id === id) setSelected(null);
-    } catch (err) {
-      toast.error(err.response?.data?.message || 'Failed to archive.');
-    }
-  };
 
   const columns = [
     {
@@ -115,20 +91,7 @@ export default function AdminRentals() {
       align: 'center',
       render: (row) => <StatusBadge status={row.status} />,
     },
-    {
-      key: '_action',
-      label: 'Action',
-      align: 'center',
-      sortable: false,
-      render: (row) => (
-        <Tooltip text="Archive">
-          <button onClick={(e) => handleArchive(row.id, e)}
-            className="p-1.5 text-amber-600 bg-amber-50 rounded hover:bg-amber-100 border border-amber-200">
-            <Archive className="w-3.5 h-3.5" />
-          </button>
-        </Tooltip>
-      ),
-    },
+
   ];
 
   return (
@@ -276,32 +239,13 @@ export default function AdminRentals() {
                 <span>Updated: {new Date(selected.updated_at).toLocaleString()}</span>
               </div>
 
-              <div className="pt-3 border-t dark:border-gray-700">
-                <Tooltip text="Archive">
-                  <button onClick={(e) => handleArchive(selected.id, e)}
-                    className="p-2 text-amber-600 bg-amber-50 hover:bg-amber-100 rounded-lg border border-amber-200">
-                    <Archive className="w-4 h-4" />
-                  </button>
-                </Tooltip>
-              </div>
+
             </div>
           </div>
         </div>,
         document.body
       )}
 
-
-      {/* Confirm Modal */}
-      <ConfirmModal
-        isOpen={isOpen}
-        onClose={handleClose}
-        onConfirm={handleConfirm}
-        title={config.title}
-        message={config.message}
-        confirmText={config.confirmText}
-        cancelText={config.cancelText}
-        danger={config.danger}
-      />
     </div>
   );
 }

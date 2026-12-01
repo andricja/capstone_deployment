@@ -2,8 +2,9 @@ import { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import api from '../../lib/api';
-import { Tractor, X, MailCheck, ArrowLeft } from 'lucide-react';
+import { Tractor, X, MailCheck, ArrowLeft, Eye, EyeOff } from 'lucide-react';
 import GoogleSignInButton from '../../components/GoogleSignInButton';
+import GoogleSignInConfirmModal from '../../components/GoogleSignInConfirmModal';
 
 export default function RegisterModal({ open, onClose, onSwitchToLogin, onVerifyEmail }) {
   const { register, setUser } = useAuth();
@@ -17,6 +18,8 @@ export default function RegisterModal({ open, onClose, onSwitchToLogin, onVerify
   });
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   // Verification state
   const [code, setCode] = useState(['', '', '', '', '', '']);
@@ -26,6 +29,10 @@ export default function RegisterModal({ open, onClose, onSwitchToLogin, onVerify
   const [resending, setResending] = useState(false);
   const [verified, setVerified] = useState(false);
   const codeRefs = useRef([]);
+
+  // Google sign-in confirmation
+  const [showGoogleConfirm, setShowGoogleConfirm] = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
 
   // Reset everything when modal opens/closes
   useEffect(() => {
@@ -37,6 +44,8 @@ export default function RegisterModal({ open, onClose, onSwitchToLogin, onVerify
       setVerifyMessage('');
       setVerifyError('');
       setVerified(false);
+      setShowGoogleConfirm(false);
+      setGoogleLoading(false);
     }
   }, [open]);
 
@@ -48,6 +57,42 @@ export default function RegisterModal({ open, onClose, onSwitchToLogin, onVerify
   }, [step]);
 
   if (!open) return null;
+
+  // ─── Google Sign-In Handlers ───
+  const handleGoogleConfirmRequest = () => {
+    setShowGoogleConfirm(true);
+  };
+
+  const handleGoogleConfirm = async () => {
+    setGoogleLoading(true);
+    try {
+      // Get Google OAuth URL from backend
+      const response = await api.get('/auth/google', {
+        params: { 
+          role: form.role,
+          mode: 'register'
+        }
+      });
+      const authUrl = response.data.url;
+
+      // Save current URL to return after auth
+      sessionStorage.setItem('preAuthUrl', window.location.pathname);
+      
+      // Save selected role for new user registration
+      sessionStorage.setItem('googleAuthRole', form.role);
+      
+      // Save mode to determine if registration is allowed
+      sessionStorage.setItem('googleAuthMode', 'register');
+
+      // Redirect to Google OAuth
+      window.location.href = authUrl;
+    } catch (error) {
+      console.error('Google sign-in error:', error);
+      setErrors({ general: ['Google sign-in failed. Please try again.'] });
+      setGoogleLoading(false);
+      setShowGoogleConfirm(false);
+    }
+  };
 
   // ─── Step 1: Register ───
   const handleRegister = async (e) => {
@@ -181,6 +226,8 @@ export default function RegisterModal({ open, onClose, onSwitchToLogin, onVerify
             <GoogleSignInButton 
               role={form.role}
               mode="register"
+              requireConfirm={true}
+              onConfirmRequest={handleGoogleConfirmRequest}
               onError={() => setErrors({ general: ['Google sign-in failed. Please try again.'] })}
               disabled={loading}
             />
@@ -239,14 +286,42 @@ export default function RegisterModal({ open, onClose, onSwitchToLogin, onVerify
               </div>
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Password</label>
-                <input type="password" required value={form.password} onChange={set('password')}
-                  className="w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none transition-shadow dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200" />
+                <div className="relative">
+                  <input
+                    type={showPassword ? "text" : "password"}
+                    required
+                    value={form.password}
+                    onChange={set('password')}
+                    className="w-full px-3 py-2.5 pr-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none transition-shadow dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
+                  >
+                    {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                  </button>
+                </div>
                 {errors.password && <p className="text-red-500 text-xs mt-1">{errors.password[0]}</p>}
               </div>
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Confirm Password</label>
-                <input type="password" required value={form.password_confirmation} onChange={set('password_confirmation')}
-                  className="w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none transition-shadow dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200" />
+                <div className="relative">
+                  <input
+                    type={showConfirmPassword ? "text" : "password"}
+                    required
+                    value={form.password_confirmation}
+                    onChange={set('password_confirmation')}
+                    className="w-full px-3 py-2.5 pr-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none transition-shadow dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
+                  >
+                    {showConfirmPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                  </button>
+                </div>
               </div>
 
               <button type="submit" disabled={loading}
@@ -330,6 +405,14 @@ export default function RegisterModal({ open, onClose, onSwitchToLogin, onVerify
           </>
         )}
       </div>
+
+      <GoogleSignInConfirmModal
+        open={showGoogleConfirm}
+        onClose={() => setShowGoogleConfirm(false)}
+        onConfirm={handleGoogleConfirm}
+        role={form.role}
+        loading={googleLoading}
+      />
     </div>,
     document.body
   );

@@ -30,10 +30,15 @@ class User extends Authenticatable
         'account_status',
         'email_verification_code',
         'email_code_expires_at',
+        'google_login_code',
+        'google_code_expires_at',
+        'pending_google_id',
         'admin_rejection_reason',
         'google_id',
         'avatar',
         'notification_preferences',
+        'password_reset_code',
+        'password_reset_code_expires_at',
     ];
 
     /**
@@ -61,6 +66,8 @@ class User extends Authenticatable
             'two_factor_confirmed_at' => 'datetime',
             'archived_at' => 'datetime',
             'email_code_expires_at' => 'datetime',
+            'google_code_expires_at' => 'datetime',
+            'password_reset_code_expires_at' => 'datetime',
             'notification_preferences' => 'array',
         ];
     }

@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Helpers\DynamicMailer;
 use App\Http\Controllers\Controller;
+use App\Mail\GoogleLoginVerificationCode;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -74,19 +76,16 @@ class GoogleAuthController extends Controller
             $user = User::where('email', $googleUser->email)->first();
 
             if ($user) {
-                // Update existing user with Google info
-                $user->update([
-                    'google_id' => $googleUser->id,
-                    'avatar' => $googleUser->avatar,
-                ]);
-
-                // If user hasn't verified email, mark as verified
-                if (!$user->email_verified_at) {
-                    $user->email_verified_at = now();
-                    $user->save();
-                }
+                // EXISTING USER - Login directly without verification code
                 
-                // Check account status before allowing login (same checks as regular login)
+                // Update user's Google ID and avatar if not already set
+                if (!$user->google_id) {
+                    $user->google_id = $googleUser->id;
+                }
+                $user->avatar = $googleUser->avatar;
+                $user->save();
+
+                // Check account status before allowing login
                 if ($user->role !== 'admin') {
                     if ($user->account_status === 'pending') {
                         $frontendUrl = config('app.frontend_url', env('FRONTEND_URL', 'http://localhost:5173'));
@@ -112,8 +111,37 @@ class GoogleAuthController extends Controller
                         return redirect($errorUrl);
                     }
                 }
+
+                // Generate authentication token
+                $token = $user->createToken('auth_token')->plainTextToken;
+
+                // Prepare user data
+                $userData = [
+                    'id' => $user->id,
+                    'name' => $user->name,
+                    'email' => $user->email,
+                    'role' => $user->role,
+                    'avatar' => $user->avatar,
+                    'email_verified_at' => $user->email_verified_at,
+                ];
+
+                // Build frontend callback URL with data
+                $frontendUrl = config('app.frontend_url', env('FRONTEND_URL', 'http://localhost:5173'));
+                $callbackUrl = $frontendUrl . '/auth/google/callback';
+                
+                // Encode data as query parameters
+                $queryParams = http_build_query([
+                    'success' => 'true',
+                    'token' => $token,
+                    'user' => json_encode($userData),
+                ]);
+
+                // Redirect to frontend callback - LOGIN SUCCESSFUL
+                return redirect($callbackUrl . '?' . $queryParams);
+                
             } else {
-                // User doesn't exist - check if registration is allowed
+                // NEW USER - Registration requires email verification
+                
                 if ($mode === 'login') {
                     // Login mode - do NOT create new account
                     $frontendUrl = config('app.frontend_url', env('FRONTEND_URL', 'http://localhost:5173'));
@@ -121,59 +149,39 @@ class GoogleAuthController extends Controller
                     return redirect($errorUrl);
                 }
                 
-                // Register mode - create new user
+                // Register mode - create new user WITHOUT google_id yet
                 $user = User::create([
                     'name' => $googleUser->name,
                     'email' => $googleUser->email,
-                    'google_id' => $googleUser->id,
+                    'google_id' => null, // Don't link yet - wait for verification
                     'avatar' => $googleUser->avatar,
-                    'role' => $role, // Use role from cache
-                    'email_verified_at' => now(), // Google emails are pre-verified
-                    'account_status' => $role === 'owner' ? 'email_verified' : 'approved', // Owners need admin approval, renters are approved
-                    'password' => null, // No password for Google-only users
+                    'role' => $role,
+                    'email_verified_at' => null, // Not verified yet
+                    'account_status' => 'pending', // All new users start as pending
+                    'password' => null,
                 ]);
                 
-                // If registering as owner, don't auto-login - require admin approval
-                if ($role === 'owner') {
-                    $frontendUrl = config('app.frontend_url', env('FRONTEND_URL', 'http://localhost:5173'));
-                    $successUrl = $frontendUrl . '/auth/google/callback?error=registration_success&message=' . urlencode('Registration successful! Your account is pending admin approval. You will be notified once approved.');
-                    return redirect($successUrl);
-                }
+                // Generate verification code for new user
+                $verificationCode = str_pad(random_int(0, 999999), 6, '0', STR_PAD_LEFT);
                 
-                // If registering as renter, don't auto-login - redirect to login
-                if ($role === 'renter') {
-                    $frontendUrl = config('app.frontend_url', env('FRONTEND_URL', 'http://localhost:5173'));
-                    $successUrl = $frontendUrl . '/auth/google/callback?error=registration_success&message=' . urlencode('Registration successful! Please login to continue.');
-                    return redirect($successUrl);
-                }
+                // Store verification code and pending Google ID
+                $user->update([
+                    'google_login_code' => $verificationCode,
+                    'google_code_expires_at' => now()->addMinutes(10),
+                    'pending_google_id' => $googleUser->id,
+                ]);
+                
+                // Send verification email
+                DynamicMailer::send(
+                    new GoogleLoginVerificationCode($user->name, $verificationCode),
+                    $user->email
+                );
+                
+                // Redirect to frontend verification page
+                $frontendUrl = config('app.frontend_url', env('FRONTEND_URL', 'http://localhost:5173'));
+                $verificationUrl = $frontendUrl . '/auth/google/verify?email=' . urlencode($user->email) . '&message=' . urlencode('Welcome! A verification code has been sent to your email to complete registration.');
+                return redirect($verificationUrl);
             }
-
-            // Generate authentication token
-            $token = $user->createToken('auth_token')->plainTextToken;
-
-            // Prepare user data
-            $userData = [
-                'id' => $user->id,
-                'name' => $user->name,
-                'email' => $user->email,
-                'role' => $user->role,
-                'avatar' => $user->avatar,
-                'email_verified_at' => $user->email_verified_at,
-            ];
-
-            // Build frontend callback URL with data
-            $frontendUrl = config('app.frontend_url', env('FRONTEND_URL', 'http://localhost:5173'));
-            $callbackUrl = $frontendUrl . '/auth/google/callback';
-            
-            // Encode data as query parameters
-            $queryParams = http_build_query([
-                'success' => 'true',
-                'token' => $token,
-                'user' => json_encode($userData),
-            ]);
-
-            // Redirect to frontend callback
-            return redirect($callbackUrl . '?' . $queryParams);
 
         } catch (\Exception $e) {
             // Redirect to frontend with error
@@ -254,6 +262,197 @@ class GoogleAuthController extends Controller
             return response()->json([
                 'success' => false,
                 'message' => 'Failed to unlink Google account',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    /**
+     * Verify Google login with email code
+     */
+    public function verifyGoogleLogin(Request $request)
+    {
+        try {
+            $request->validate([
+                'email' => 'required|email',
+                'code' => 'required|string|size:6',
+            ]);
+
+            $user = User::where('email', $request->email)->first();
+
+            if (!$user) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'User not found',
+                ], 404);
+            }
+
+            // Check if code exists and hasn't expired
+            if (!$user->google_login_code || !$user->google_code_expires_at) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'No verification code found. Please try logging in again.',
+                ], 400);
+            }
+
+            if (now()->greaterThan($user->google_code_expires_at)) {
+                // Clear expired code
+                $user->update([
+                    'google_login_code' => null,
+                    'google_code_expires_at' => null,
+                    'pending_google_id' => null,
+                ]);
+
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Verification code has expired. Please try logging in again.',
+                ], 400);
+            }
+
+            // Verify the code
+            if ($user->google_login_code !== $request->code) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Invalid verification code',
+                ], 400);
+            }
+
+            // Code is valid! Now process the verification
+            
+            // Update user with Google ID and clear verification code
+            $user->google_id = $user->pending_google_id;
+            $user->google_login_code = null;
+            $user->google_code_expires_at = null;
+            $user->pending_google_id = null;
+            $user->email_verified_at = now();
+
+            // Handle account status based on current status and role
+            if ($user->account_status === 'pending') {
+                // New user just verified email
+                if ($user->role === 'renter') {
+                    $user->account_status = 'approved'; // Auto-approve renters
+                } elseif ($user->role === 'owner') {
+                    $user->account_status = 'email_verified'; // Owners need admin approval
+                }
+            }
+            // If already approved/email_verified/etc, keep that status
+            
+            $user->save();
+
+            // Refresh user to get updated data
+            $user->refresh();
+
+            // Now check if user can login based on their final status
+            if ($user->role !== 'admin') {
+                if ($user->account_status === 'email_verified') {
+                    return response()->json([
+                        'success' => true,
+                        'message' => 'Email verified! Your account is pending admin approval. You will be notified once approved.',
+                        'requires_approval' => true,
+                    ], 200);
+                }
+
+                if ($user->account_status === 'rejected') {
+                    return response()->json([
+                        'success' => false,
+                        'message' => 'Your account has been rejected. Please contact the administrator.',
+                    ], 403);
+                }
+
+                if ($user->account_status === 'pending') {
+                    return response()->json([
+                        'success' => false,
+                        'message' => 'Your account is still pending. Please contact the administrator.',
+                    ], 403);
+                }
+
+                if ($user->account_status !== 'approved') {
+                    return response()->json([
+                        'success' => false,
+                        'message' => 'Account not active.',
+                    ], 403);
+                }
+            }
+
+            // User is approved! Generate token and login
+            $token = $user->createToken('auth_token')->plainTextToken;
+
+            // Prepare user data
+            $userData = [
+                'id' => $user->id,
+                'name' => $user->name,
+                'email' => $user->email,
+                'role' => $user->role,
+                'avatar' => $user->avatar,
+                'email_verified_at' => $user->email_verified_at,
+            ];
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Login successful',
+                'token' => $token,
+                'user' => $userData,
+            ], 200);
+
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Verification failed',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    /**
+     * Resend Google login verification code
+     */
+    public function resendGoogleVerification(Request $request)
+    {
+        try {
+            $request->validate([
+                'email' => 'required|email',
+            ]);
+
+            $user = User::where('email', $request->email)->first();
+
+            if (!$user) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'User not found',
+                ], 404);
+            }
+
+            // Check if there's a pending Google login
+            if (!$user->pending_google_id) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'No pending Google login found. Please try logging in again.',
+                ], 400);
+            }
+
+            // Generate a new verification code
+            $verificationCode = str_pad(random_int(0, 999999), 6, '0', STR_PAD_LEFT);
+            
+            // Update verification code and expiration
+            $user->update([
+                'google_login_code' => $verificationCode,
+                'google_code_expires_at' => now()->addMinutes(10),
+            ]);
+            
+            // Send verification email
+            Mail::to($user->email)->send(
+                new GoogleLoginVerificationCode($user->name, $verificationCode)
+            );
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Verification code has been resent to your email',
+            ], 200);
+
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to resend verification code',
                 'error' => $e->getMessage()
             ], 500);
         }

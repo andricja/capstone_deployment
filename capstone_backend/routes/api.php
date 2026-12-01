@@ -11,6 +11,7 @@ use App\Http\Controllers\Api\CalendarController;
 use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\DatabaseBackupController;
 use App\Http\Controllers\Api\EquipmentController;
+use App\Http\Controllers\Api\ForgotPasswordController;
 use App\Http\Controllers\Api\GcashSettingController;
 use App\Http\Controllers\Api\GoogleAuthController;
 use App\Http\Controllers\Api\MessageRequestController;
@@ -38,9 +39,16 @@ Route::middleware(['throttle:auth'])->group(function () {
 Route::post('/verify-email', [AuthController::class, 'verifyEmail']);
 Route::post('/resend-verification', [AuthController::class, 'resendVerificationCode']);
 
+// Forgot Password (SMS code verification)
+Route::post('/forgot-password', [ForgotPasswordController::class, 'sendResetCode']);
+Route::post('/verify-reset-code', [ForgotPasswordController::class, 'verifyResetCode']);
+Route::post('/reset-password', [ForgotPasswordController::class, 'resetPassword']);
+
 // Google OAuth routes
 Route::get('/auth/google', [GoogleAuthController::class, 'redirectToGoogle']);
 Route::get('/auth/google/callback', [GoogleAuthController::class, 'handleGoogleCallback']);
+Route::post('/auth/google/verify', [GoogleAuthController::class, 'verifyGoogleLogin']);
+Route::post('/auth/google/resend-verification', [GoogleAuthController::class, 'resendGoogleVerification']);
 
 // Serve storage files (public access for images)
 Route::get('/storage/{path}', function ($path) {

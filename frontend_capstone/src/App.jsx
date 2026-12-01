@@ -4,6 +4,7 @@ import ProtectedRoute from './components/ProtectedRoute';
 
 // Auth
 import GoogleCallback from './pages/GoogleCallback';
+import GoogleVerification from './pages/GoogleVerification';
 
 // Renter pages
 import RenterDashboard from './pages/renter/RenterDashboard';
@@ -47,6 +48,9 @@ export default function App() {
 
       {/* Google OAuth Callback */}
       <Route path="/auth/google/callback" element={<GoogleCallback />} />
+      
+      {/* Google Email Verification */}
+      <Route path="/auth/google/verify" element={<GoogleVerification />} />
 
       {/* Renter routes */}
       <Route element={<ProtectedRoute allowedRoles={['renter']} />}>

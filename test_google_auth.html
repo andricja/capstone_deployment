@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Google Auth</title>
+</head>
+<body>
+    <h1>Test Google Authentication</h1>
+    
+    <button onclick="testGoogleAuth()">Continue with Google (Test)</button>
+    
+    <div id="result" style="margin-top: 20px; padding: 10px; border: 1px solid #ccc;"></div>
+    
+    <script>
+        async function testGoogleAuth() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = 'Testing...';
+            
+            try {
+                // Test backend endpoint
+                const response = await fetch('http://localhost:8000/api/auth/google?mode=login&role=renter');
+                const data = await response.json();
+                
+                console.log('Response:', data);
+                
+                if (data.url) {
+                    resultDiv.innerHTML = `
+                        <p style="color: green;">✅ Backend is working!</p>
+                        <p>Google Auth URL received:</p>
+                        <a href="${data.url}" target="_blank">${data.url.substring(0, 100)}...</a>
+                        <br><br>
+                        <button onclick="window.location.href='${data.url}'">Open Google Auth</button>
+                    `;
+                } else {
+                    resultDiv.innerHTML = `
+                        <p style="color: orange;">⚠️ Backend responded but no URL</p>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <p style="color: red;">❌ Error: ${error.message}</p>
+                    <p>Make sure backend is running on http://localhost:8000</p>
+                    <p>Run: <code>php artisan serve</code></p>
+                `;
+                console.error('Error:', error);
+            }
+        }
+    </script>
+</body>
+</html>
